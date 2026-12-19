@@ -61,9 +61,11 @@ export default class extends Controller {
   #updateAriaAttributes() {
     if (this.menuTarget.getAttribute("aria-hidden") === "true") {
       this.menuTarget.setAttribute("aria-hidden", "false")
+      this.menuTarget.setAttribute("tabindex", "0")
       this.buttonTarget.setAttribute("aria-expanded", "true")
     } else {
       this.menuTarget.setAttribute("aria-hidden", "true")
+      this.menuTarget.setAttribute("tabindex", "-1")
       this.buttonTarget.setAttribute("aria-expanded", "false")
     }
   }
