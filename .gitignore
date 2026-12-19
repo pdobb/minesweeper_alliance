@@ -7,7 +7,7 @@
 # Ignore bundler config.
 /.bundle
 
-# Ignore all environment files.
+# Ignore environment files that may contain secrets.
 /.env*.local
 
 # Ignore all logfiles and tempfiles.

@@ -7,8 +7,8 @@
 # Ignore bundler config.
 /.bundle
 
-# Ignore all environment files.
-/.env*
+# Ignore environment files that may contain secrets.
+/.env*.local
 
 # Ignore all default key files.
 /config/master.key

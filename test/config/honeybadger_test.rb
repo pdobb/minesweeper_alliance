@@ -22,4 +22,16 @@ class HoneybadgerTest < ActiveSupport::TestCase
       )
     end
   end
+
+  describe ".dockerignore" do
+    let(:lines) {
+      Rails.root.join(".dockerignore").read.lines.map(&:strip)
+    }
+
+    it "ignores only local env overrides" do
+      _(lines).must_include("/.env*.local")
+      _(lines).wont_include("/.env*")
+      _(lines).wont_include("!/.env")
+    end
+  end
 end
