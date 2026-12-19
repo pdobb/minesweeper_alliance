@@ -34,7 +34,17 @@ module MinesweeperAlliance # rubocop:disable Style/ClassAndModuleChildren
     # `plugin :name` can `require "puma/plugin/name"`. If Zeitwerk managed that
     # tree it would define Puma::Plugin as a Module and collide with the real
     # Puma::Plugin class from the gem.
-    config.autoload_lib(ignore: %w[assets tasks templates puma])
+    #
+    # Ignore lib/solid_queue_connection.rb: the initializer requires it before
+    # Solid Queue forks. Leaving it on the autoload path clashes with that
+    # explicit require.
+    config.autoload_lib(ignore: %w[
+      assets
+      tasks
+      templates
+      puma
+      solid_queue_connection.rb
+    ])
 
     # Configuration for the application, engines, and railties goes here.
     #
