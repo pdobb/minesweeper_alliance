@@ -9,7 +9,7 @@ Dir.glob(
   Pathname.new(spec.gem_dir)
     .join(
       "lib/tasks",
-      "{util,rubocop,erb_lint,reek,eslint,prettier,brakeman}.rake",
+      "{util,rubocop,reek,eslint,prettier,brakeman}.rake",
     ),
 ) do |task|
   load(task)
@@ -22,7 +22,7 @@ task :default do
     ARGV[1..].presence || %i[
       test
       rubocop
-      erb_lint
+      herb_lint
       reek
       eslint
       prettier

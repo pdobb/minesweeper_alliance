@@ -69,7 +69,7 @@ bin/rails test
 rake test
 ```
 
-Or, run test, rubocop, erb_lint, reek, eslint, prettier, validate_env, and test:system all at once:
+Or, run test, rubocop, herb_lint, reek, eslint, prettier, validate_env, and test:system all at once:
 
 ```bash
 rake
@@ -100,7 +100,7 @@ bin/ci && git push
 bin/rubocop
 bin/rubocop --autocorrect-all --disable-uncorrectable
 
-erb_lint --format=compact .
+herb lint
 
 reek
 

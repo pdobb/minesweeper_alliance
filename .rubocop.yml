@@ -1,4 +1,5 @@
 plugins:
+  - rubocop-erb
   - rubocop-minitest
   - rubocop-performance
   - rubocop-rails
@@ -7,12 +8,33 @@ plugins:
 inherit_gem:
   gemwork: lib/rubocop/.rubocop-rails.yml
 
+Layout/MultilineArrayLineBreaks:
+  inherit_mode:
+    merge:
+      - Exclude
+  Exclude:
+    - "**/*.erb"
+
+Metrics/BlockLength:
+  inherit_mode:
+    merge:
+      - Exclude
+  Exclude:
+    - "**/*.erb"
+
 Naming/MethodParameterName:
   AllowedNames:
     - as
     - "on"
     - "x"
     - "y"
+
+Style/FrozenStringLiteralComment:
+  inherit_mode:
+    merge:
+      - Exclude
+  Exclude:
+    - "**/*.erb"
 
 Style/GuardClause:
   # Guard clauses are great, but it's OK to use straight conditionals if they

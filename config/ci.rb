@@ -7,8 +7,7 @@ CI.run do
   step "ENV: Validate", "bin/validate"
 
   step "Style: Rubocop", "bin/rubocop"
-  step "Style: ERB Lint",
-       "erb_lint --format=compact --lint-all --config=.erb_lint.yml"
+  step "Style: Herb Lint", "bundle exec herb lint"
   step "Style: Reek", "reek --config .reek.yml"
   step "Style: ES Lint", "npx eslint app/javascript"
   step "Style: Prettier (**/*.{js,yml,md})", "npx prettier . --check"
