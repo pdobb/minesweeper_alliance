@@ -20,8 +20,6 @@
   >
     <li class="hidden only:block"><%= View.no_value_indicator_tag %></li>
 
-    <% roster.listings.each do |listing| %>
-      <%= render("home/roster/listing", listing:) %>
-    <% end %>
+    <%= render(partial: "home/roster/listing", collection: roster.listings) %>
   </ul>
 </div>
