@@ -9,10 +9,6 @@ class Games::Current::Container
     @game = game
   end
 
-  def partial_path
-    "games/current/container"
-  end
-
   def turbo_frame_name = self.class.turbo_frame_name
 
   def status

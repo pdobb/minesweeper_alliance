@@ -6,10 +6,6 @@ class Games::New::Container
   TITLE_CACHE_EXPIRES_DURATION = 30.seconds
   private_constant :TITLE_CACHE_EXPIRES_DURATION
 
-  def partial_path
-    "games/new/container"
-  end
-
   def title_cache_key = :new_game_title
   def title_cahce_expires_in = TITLE_CACHE_EXPIRES_DURATION
 

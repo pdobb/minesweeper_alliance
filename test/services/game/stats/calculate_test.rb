@@ -8,6 +8,15 @@ class Game::Stats::CalculateTest < ActiveSupport::TestCase
   describe ".call" do
     subject { Game::Stats::Calculate }
 
+    before do
+      win1.update_columns(
+        score: nil,
+        bbbv: nil,
+        bbbvps: nil,
+        efficiency: nil,
+      )
+    end
+
     it "sets the expected values on the associated Game" do
       result =
         _(-> { subject.call(win1) }).must_change_all([
