@@ -8,7 +8,7 @@
 
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <%= render("meta_tags") %>
+    <%= render("meta_tags") %><%# herb:disable actionview-prefer-qualified-partial-path %>
 
     <%= yield(:head) %>
 
@@ -74,7 +74,7 @@
           <%= "mb-5" if content_for?(:page_nav) %>
         "
       >
-        <%= render("nav") %>
+        <%= render("nav") %><%# herb:disable actionview-prefer-qualified-partial-path %>
       </header>
 
       <main class="relative px-(--page-px)">
@@ -87,7 +87,7 @@
           border-t border-dim-lg
         "
       >
-        <%= render("footer") %>
+        <%= render("footer") %><%# herb:disable actionview-prefer-qualified-partial-path %>
       </footer>
     </div>
 
