@@ -1,0 +1,9 @@
+inherit_from: ../../.rubocop.yml
+
+Layout/LineLength:
+  inherit_mode:
+    merge:
+      - AllowedPatterns
+  AllowedPatterns:
+    # Count at most 100 non-space characters so blanked-out HTML doesn't count.
+    - '\A(?:\s*\S){0,100}\s*\z'

@@ -2,8 +2,7 @@
 require "rubygems"
 require "bundler/setup"
 
-# Explicit RuboCop config increases performance slightly while avoiding config
-# confusion.
-ARGV.unshift("--config", File.expand_path("../.rubocop.yml", __dir__))
-
+# Do not pass --config. That pins one file and skips nested configs such as
+# app/views/.rubocop.yml (ERB LineLength). RuboCop still finds the root
+# .rubocop.yml by walking up from each file.
 load Gem.bin_path("rubocop", "rubocop")
