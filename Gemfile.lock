@@ -485,7 +485,9 @@ DEPENDENCIES
   inline_svg
   kamal (>= 2.4.0)
   meta-tags
+  minitest-reporters
   mission_control-jobs
+  much-stub
   object_identifier
   object_inspector
   permessage_deflate
