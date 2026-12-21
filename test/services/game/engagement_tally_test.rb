@@ -96,7 +96,9 @@ class Game::EngagementTallyTest < ActiveSupport::TestCase
   end
 
   given "a narrow `between` Time range argument" do
-    subject { Game::EngagementTally.new(15.seconds.ago..) }
+    # Pin to the loss1 fixture so the window does not depend on how long
+    # the suite has already been running since fixtures were loaded.
+    subject { Game::EngagementTally.new(games(:loss1).ended_at..) }
 
     describe "#to_h" do
       it "returns the expected Hash" do
