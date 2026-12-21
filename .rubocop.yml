@@ -5,8 +5,18 @@ plugins:
   - rubocop-rails
   - rubocop-rake
 
-inherit_gem:
-  gemwork: lib/rubocop/.rubocop-rails.yml
+inherit_from:
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/base.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/bundler.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/layout.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/lint.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/metrics.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/minitest.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/naming.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/performance.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/rails.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/style.yml
+  - https://raw.githubusercontent.com/pdobb/style/main/rubocop/rails/thread_safety.yml
 
 Layout/MultilineArrayLineBreaks:
   inherit_mode:
