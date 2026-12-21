@@ -215,10 +215,9 @@ GEM
       actionpack (>= 6.1.0)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
-    minitest (5.27.0)
-    minitest-rails (8.1.0)
-      minitest (~> 5.20)
-      railties (>= 8.1.0, < 8.2.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
     minitest-reporters (1.8.0)
       ansi
       builder
@@ -486,7 +485,6 @@ DEPENDENCIES
   inline_svg
   kamal (>= 2.4.0)
   meta-tags
-  minitest-rails
   mission_control-jobs
   object_identifier
   object_inspector
@@ -582,8 +580,7 @@ CHECKSUMS
   meta-tags (2.25.0) sha256=4abddb8e45ef0112135db56c79e86bb9955a7ffdbd4fca8f5092c7733bedf901
   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
   mini_portile2 (2.8.9) sha256=0cd7c7f824e010c072e33f68bc02d85a00aeb6fce05bb4819c03dfd3c140c289
-  minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
-  minitest-rails (8.1.0) sha256=baf92080456ab3ffb352e038114728a25469b89001b76da0d0db2433d8192eca
+  minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
   minitest-reporters (1.8.0) sha256=8ce5280fb73ad3178ae525454df169b6f28c1b38b1d088ea91815d3a370ba384
   mission_control-jobs (1.3.1) sha256=3230be224069b39fee2893eecd27c1c334fb5467290bf575e88b5c9121287b26
   much-stub (0.1.10) sha256=14e579c0b27b3dc17c4557c6ec7e4d5bb50b660c0ec818dccbaba561a3a685ae

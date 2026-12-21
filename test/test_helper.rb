@@ -5,7 +5,8 @@ ENV["MT_NO_EXPECTATIONS"] = "true"
 
 require_relative "../config/environment"
 require "rails/test_help"
-require "minitest/rails"
+require "minitest/spec"
+require "support/parallelize"
 
 require "gemwork/test/support/much_stub-rails"
 require "gemwork/test/support/reporters"
@@ -15,6 +16,8 @@ require "support/assertions"
 require "support/validation_error"
 
 class ActiveSupport::TestCase
+  extend Minitest::Spec::DSL
+
   # Run tests in parallel with specified workers
   parallelize(workers: :number_of_processors)
 
