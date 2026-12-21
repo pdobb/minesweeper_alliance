@@ -14,7 +14,7 @@
         {
           "type": "template",
           "name": "games/index",
-          "line": 52,
+          "line": 55,
           "file": "app/views/games/index.html.erb",
           "rendered": {
             "name": "games/index/_paginated_listings_groups",
@@ -34,7 +34,7 @@
         {
           "type": "template",
           "name": "games/index/_listings_group",
-          "line": 16,
+          "line": 21,
           "file": "app/views/games/index/_listings_group.html.erb",
           "rendered": {
             "name": "games/index/listings_group/_listing",
@@ -119,6 +119,39 @@
     {
       "warning_type": "Cross-Site Scripting",
       "warning_code": 4,
+      "fingerprint": "a678b89907965a8bd6d3578098805a27b925ffcba0159eeece78781bc95ed900",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/home/roster/_listing.html.erb",
+      "line": 11,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to((Unresolved Model).new.updateable_display_name, (Unresolved Model).new.show_user_url, :class => (Unresolved Model).new.username_turbo_target, :data => ({ :turbo_frame => :_top }))",
+      "render_path": [
+        {
+          "type": "template",
+          "name": "home/_roster",
+          "line": 23,
+          "file": "app/views/home/_roster.html.erb",
+          "rendered": {
+            "name": "home/roster/_listing",
+            "file": "app/views/home/roster/_listing.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "home/roster/_listing"
+      },
+      "user_input": "(Unresolved Model).new.show_user_url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
       "fingerprint": "d07f277aa68ad50be2f2655e8de9b79776589484747f60e05921d092a39aa6f4",
       "check_name": "LinkToHref",
       "message": "Potentially unsafe model attribute in `link_to` href",
@@ -130,7 +163,7 @@
         {
           "type": "template",
           "name": "games/just_ended/_results",
-          "line": 15,
+          "line": 14,
           "file": "app/views/games/just_ended/_results.html.erb",
           "rendered": {
             "name": "games/just_ended/active_participants/_roster",
@@ -160,5 +193,5 @@
       "note": ""
     }
   ],
-  "brakeman_version": "7.0.0"
+  "brakeman_version": "8.1.1"
 }
