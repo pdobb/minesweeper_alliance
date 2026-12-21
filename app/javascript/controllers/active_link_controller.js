@@ -19,10 +19,6 @@ export default class extends Controller {
     )
   }
 
-  #isActive($link) {
-    return $link.classList.contains(this.activeClass)
-  }
-
   #activateAllByHref(href) {
     this.#allLinks().forEach(($link) => {
       if ($link.href === href) this.#activate($link)
