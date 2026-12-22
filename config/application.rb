@@ -38,12 +38,17 @@ module MinesweeperAlliance # rubocop:disable Style/ClassAndModuleChildren
     # Ignore lib/solid_queue_connection.rb: the initializer requires it before
     # Solid Queue forks. Leaving it on the autoload path clashes with that
     # explicit require.
+    #
+    # Ignore lib/stub.rb: test-only method stubbing helper, required from
+    # test_helper. Keep it off the app autoload path so production never loads
+    # it.
     config.autoload_lib(ignore: %w[
       assets
       tasks
       templates
       puma
       solid_queue_connection.rb
+      stub.rb
     ])
 
     # Configuration for the application, engines, and railties goes here.

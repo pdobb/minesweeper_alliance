@@ -11,6 +11,7 @@ require "much-stub"
 require "support/parallelize"
 require "support/assertions"
 require "support/validation_error"
+require "stub"
 
 Minitest::Test.make_my_diffs_pretty!
 
