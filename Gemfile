@@ -70,8 +70,6 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   # gem "rubocop-rails-omakase", require: false
-
-  gem "gemwork"
 end
 
 group :development do
@@ -80,8 +78,12 @@ group :development do
 
   gem "amazing_print"
   gem "herb", require: false
+  gem "reek", require: false
   gem "rubocop-erb", require: false
+  gem "rubocop-minitest", require: false
+  gem "rubocop-performance", require: false
   gem "rubocop-rails", require: false
+  gem "rubocop-rake", require: false
 end
 
 group :test do
