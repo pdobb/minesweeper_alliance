@@ -21,7 +21,7 @@ class GameTest < ActiveSupport::TestCase
 
     given "largest_id < 4 digits" do
       before do
-        MuchStub.(subject, :largest_id) { 1 }
+        Stub.(subject, method: :largest_id) { 1 }
       end
 
       it "returns the expected String" do
@@ -31,7 +31,7 @@ class GameTest < ActiveSupport::TestCase
 
     given "largest_id > 4 digits" do
       before do
-        MuchStub.(subject, :largest_id) { 12_345 }
+        Stub.(subject, method: :largest_id) { 12_345 }
       end
 
       it "returns the expected String" do
@@ -69,8 +69,8 @@ class GameTest < ActiveSupport::TestCase
   describe "#display_id" do
     before do
       Game.instance_variable_set(:@display_id_width, nil)
-      MuchStub.(subject.class, :largest_id) { 1 }
-      MuchStub.(subject, :id) { 1 }
+      Stub.(subject.class, method: :largest_id) { 1 }
+      Stub.(subject, method: :id) { 1 }
     end
 
     subject { win1 }

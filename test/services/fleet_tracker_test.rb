@@ -3,6 +3,8 @@
 require "test_helper"
 
 class FleetTrackerTest < ActiveSupport::TestCase
+  include ActiveJob::TestHelper
+
   before do
     freeze_time
     @old_rails_cache = Rails.cache
@@ -123,7 +125,7 @@ class FleetTrackerTest < ActiveSupport::TestCase
 
   describe ".add!" do
     before do
-      MuchStub.on_call(WarRoomChannel, :broadcast_append) { |call|
+      Stub.(WarRoomChannel, method: :broadcast_append) { |call|
         @broadcast_append_call = call
       }
     end
@@ -133,8 +135,8 @@ class FleetTrackerTest < ActiveSupport::TestCase
     it "calls Game::Current::BroadcastFleetRemovalJob, as expected" do
       subject.add!(user1_token)
 
-      _(@broadcast_append_call.kargs[:target]).must_equal("fleetRoster")
-      _(@broadcast_append_call.kargs[:partial]).must_equal(
+      _(@broadcast_append_call.kwargs[:target]).must_equal("fleetRoster")
+      _(@broadcast_append_call.kwargs[:partial]).must_equal(
         "home/roster/listing",
       )
     end
@@ -174,10 +176,10 @@ class FleetTrackerTest < ActiveSupport::TestCase
 
   describe ".activate!" do
     before do
-      MuchStub.on_call(WarRoomChannel, :broadcast_update) { |call|
+      Stub.(WarRoomChannel, method: :broadcast_update) { |call|
         @broadcast_update_call = call
       }
-      MuchStub.on_call(WarRoomChannel, :broadcast_replace) { |call|
+      Stub.(WarRoomChannel, method: :broadcast_replace) { |call|
         @broadcast_replace_call = call
       }
     end
@@ -188,10 +190,10 @@ class FleetTrackerTest < ActiveSupport::TestCase
       it "broadcasts the expected update" do
         subject.activate!(user1_token)
 
-        _(@broadcast_update_call.kargs).must_equal(
+        _(@broadcast_update_call.kwargs).must_equal(
           { target: "fleetSize", html: 1 },
         )
-        _(@broadcast_replace_call.kargs[:partial]).must_equal(
+        _(@broadcast_replace_call.kwargs[:partial]).must_equal(
           "home/roster/listing",
         )
       end
@@ -277,26 +279,16 @@ class FleetTrackerTest < ActiveSupport::TestCase
   end
 
   describe ".expire!" do
-    before do
-      @query_spy =
-        MuchStub.spy(
-          Home::Roster::Listing::BroadcastEntryExpirationJob,
-          :set,
-          :perform_later,
-        )
-    end
-
     subject { single_player_registry1 }
 
     it "calls Game::Current::BroadcastFleetRemovalJob, as expected" do
-      subject.expire!(user1_token)
-
-      _(@query_spy.set_last_called_with.pargs).must_equal(
-        [{ wait: expiration_seconds }],
-      )
-      _(@query_spy.perform_later_last_called_with.args).must_equal(
-        [user1_token],
-      )
+      assert_enqueued_with(
+        job: Home::Roster::Listing::BroadcastEntryExpirationJob,
+        args: [user1_token],
+        at: expiration_seconds.from_now,
+      ) do
+        subject.expire!(user1_token)
+      end
     end
   end
 
@@ -353,7 +345,7 @@ class FleetTrackerTest < ActiveSupport::TestCase
 
   describe ".purge_deeply_expired_entries!" do
     before do
-      MuchStub.on_call(WarRoomChannel, :broadcast_remove) { |call|
+      Stub.(WarRoomChannel, method: :broadcast_remove) { |call|
         @broadcast_remove_call = call
       }
 
@@ -366,7 +358,7 @@ class FleetTrackerTest < ActiveSupport::TestCase
     it "calls Game::Current::BroadcastFleetRemovalJob, as expected" do
       subject.purge_deeply_expired_entries!
 
-      _(@broadcast_remove_call.kargs[:target]).must_equal(
+      _(@broadcast_remove_call.kwargs[:target]).must_equal(
         "home_roster_listing-7fff4b12-83c2-50b2-845f-52ae10a9aeee",
       )
     end

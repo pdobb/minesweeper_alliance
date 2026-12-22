@@ -22,20 +22,13 @@ class Game::Board::RevealTest < ActiveSupport::TestCase
 
   describe "#call" do
     before do
-      MuchStub.on_call(Board::RandomlyPlaceMines, :call) { |call|
-        @board_randomly_place_mines_call = call
+      Stub.(Board::RandomlyPlaceMines, method: :call) { @mines_placed = true }
+      Stub.(Game::Board::RecursiveReveal, method: :call) {
+        @neighbors_revealed = true
+        []
       }
-      MuchStub.on_call(Game::Board::RecursiveReveal, :call) { |call|
-        @cell_recursive_reveal_call_call = call
-        -> {}
-      }
-      MuchStub.on_call(Cell, :upsert_all) { |call|
-        @cell_upsert_call = call
-        Class.new { def pluck(*) = 9 }.new # standing_by1_board_cell1.id
-      }
-      MuchStub.on_call(Board::CheckForVictory, :call) { |call|
-        @board_check_for_victory_call = call
-      }
+      Stub.(Cell, method: :upsert_all) { @cells_upserted = true }
+      Stub.(Board::CheckForVictory, method: :call) { @victory_checked = true }
     end
 
     given "an unrevealed Cell" do
@@ -68,10 +61,10 @@ class Game::Board::RevealTest < ActiveSupport::TestCase
           ])
 
         _(result).must_be_same_as(subject)
-        _(@board_randomly_place_mines_call).wont_be_nil
-        _(@cell_recursive_reveal_call_call).wont_be_nil
-        _(@cell_upsert_call).wont_be_nil
-        _(@board_check_for_victory_call).wont_be_nil
+        _(@mines_placed).must_equal(true)
+        _(@neighbors_revealed).must_equal(true)
+        _(@cells_upserted).must_equal(true)
+        _(@victory_checked).must_equal(true)
       end
     end
 
@@ -106,10 +99,10 @@ class Game::Board::RevealTest < ActiveSupport::TestCase
           ])
 
         _(result).must_be_same_as(subject)
-        _(@board_randomly_place_mines_call).must_be_nil
-        _(@cell_recursive_reveal_call_call).must_be_nil
-        _(@cell_upsert_call).must_be_nil
-        _(@board_check_for_victory_call).must_be_nil
+        _(@mines_placed).must_be_nil
+        _(@neighbors_revealed).must_be_nil
+        _(@cells_upserted).must_be_nil
+        _(@victory_checked).must_be_nil
       end
     end
   end

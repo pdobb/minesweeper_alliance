@@ -42,7 +42,7 @@ class Game::EndInVictoryTest < ActiveSupport::TestCase
 
     given "a Game that's already over" do
       before do
-        MuchStub.on_call(game1, :touch) { |call| @touch_call = call }
+        Stub.(game1, method: :touch) { @touched = true }
       end
 
       let(:game1) { win1 }
@@ -51,7 +51,7 @@ class Game::EndInVictoryTest < ActiveSupport::TestCase
         result = subject.call(game: game1, user: user1)
 
         _(result).must_be_same_as(game1)
-        _(@touch_call).must_be_nil
+        _(@touched).must_be_nil
       end
     end
   end

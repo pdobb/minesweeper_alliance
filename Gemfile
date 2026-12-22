@@ -90,5 +90,4 @@ group :test do
   # gem "selenium-webdriver"
 
   gem "minitest-reporters"
-  gem "much-stub"
 end

@@ -7,7 +7,6 @@ require_relative "../config/environment"
 require "rails/test_help"
 require "minitest/spec"
 require "minitest/reporters"
-require "much-stub"
 require "support/parallelize"
 require "support/assertions"
 require "support/validation_error"
@@ -22,7 +21,7 @@ Minitest::Reporters.use!(
 class ActiveSupport::TestCase
   extend Minitest::Spec::DSL
 
-  after { MuchStub.unstub! }
+  after { Stub.clear }
 
   # Run tests in parallel with specified workers
   parallelize(workers: :number_of_processors)

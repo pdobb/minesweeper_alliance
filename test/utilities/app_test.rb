@@ -35,7 +35,9 @@ class AppTest < ActiveSupport::TestCase
     subject { App }
 
     given "Rails.configuration.debug = true" do
-      before { MuchStub.spy(Rails, :configuration, debug: true) }
+      before do
+        Stub.(Rails.configuration, method: :debug) { true }
+      end
 
       it "returns true" do
         _(subject.debug?).must_equal(true)
@@ -43,7 +45,9 @@ class AppTest < ActiveSupport::TestCase
     end
 
     given "Rails.configuration.debug = false" do
-      before { MuchStub.spy(Rails, :configuration, debug: false) }
+      before do
+        Stub.(Rails.configuration, method: :debug) { false }
+      end
 
       it "returns false" do
         _(subject.debug?).must_equal(false)
@@ -55,7 +59,11 @@ class AppTest < ActiveSupport::TestCase
     subject { App }
 
     given "Rails.env.test? = true" do
-      before { MuchStub.spy(Rails, :env, test?: true) }
+      before do
+        Stub.(Rails, method: :env) {
+          ActiveSupport::StringInquirer.new("test")
+        }
+      end
 
       it "returns true" do
         _(subject.test?).must_equal(true)
@@ -63,7 +71,11 @@ class AppTest < ActiveSupport::TestCase
     end
 
     given "Rails.env.test? = false" do
-      before { MuchStub.spy(Rails, :env, test?: false) }
+      before do
+        Stub.(Rails, method: :env) {
+          ActiveSupport::StringInquirer.new("development")
+        }
+      end
 
       it "returns false" do
         _(subject.test?).must_equal(false)
@@ -75,7 +87,11 @@ class AppTest < ActiveSupport::TestCase
     subject { App }
 
     given "Rails.env.development? = true" do
-      before { MuchStub.spy(Rails, :env, development?: true) }
+      before do
+        Stub.(Rails, method: :env) {
+          ActiveSupport::StringInquirer.new("development")
+        }
+      end
 
       it "returns true" do
         _(subject.development?).must_equal(true)
@@ -83,7 +99,11 @@ class AppTest < ActiveSupport::TestCase
     end
 
     given "Rails.env.development? = false" do
-      before { MuchStub.spy(Rails, :env, development?: false) }
+      before do
+        Stub.(Rails, method: :env) {
+          ActiveSupport::StringInquirer.new("test")
+        }
+      end
 
       it "returns false" do
         _(subject.development?).must_equal(false)
@@ -95,7 +115,11 @@ class AppTest < ActiveSupport::TestCase
     subject { App }
 
     given "Rails.env.production? = true" do
-      before { MuchStub.spy(Rails, :env, production?: true) }
+      before do
+        Stub.(Rails, method: :env) {
+          ActiveSupport::StringInquirer.new("production")
+        }
+      end
 
       it "returns true" do
         _(subject.production?).must_equal(true)
@@ -103,7 +127,11 @@ class AppTest < ActiveSupport::TestCase
     end
 
     given "Rails.env.production? = false" do
-      before { MuchStub.spy(Rails, :env, production?: false) }
+      before do
+        Stub.(Rails, method: :env) {
+          ActiveSupport::StringInquirer.new("test")
+        }
+      end
 
       it "returns false" do
         _(subject.production?).must_equal(false)

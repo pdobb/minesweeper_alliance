@@ -86,7 +86,7 @@ class Cell::NeighborsTest < ActiveSupport::TestCase
 
     given "revealable Cells present" do
       before do
-        MuchStub.(Cell::State, :revealable?) { true }
+        Stub.(Cell::State, method: :revealable?) { true }
       end
 
       it "returns the expected Array of Cells" do
@@ -100,7 +100,7 @@ class Cell::NeighborsTest < ActiveSupport::TestCase
 
     given "no revealable Cells present" do
       before do
-        MuchStub.(Cell::State, :revealable?) { false }
+        Stub.(Cell::State, method: :revealable?) { false }
       end
 
       it "returns an empty Array" do

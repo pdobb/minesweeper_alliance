@@ -214,7 +214,7 @@ class BoardTest < ActiveSupport::TestCase
 
   describe "#grid" do
     before do
-      MuchStub.on_call(Grid, :new) { |call| @grid_new_call = call }
+      Stub.(Grid, method: :new) { |call| @grid_new_call = call }
     end
 
     subject { standing_by1_board }
@@ -222,8 +222,7 @@ class BoardTest < ActiveSupport::TestCase
     it "forwards to Grid.new" do
       subject.grid
 
-      _(@grid_new_call).wont_be_nil
-      _(@grid_new_call.pargs).wont_be_empty
+      _(@grid_new_call.args).must_equal([subject.cells])
     end
   end
 

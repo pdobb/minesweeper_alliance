@@ -11,8 +11,9 @@ class Board::CheckForVictoryTest < ActiveSupport::TestCase
 
   describe ".call" do
     before do
-      MuchStub.tap_on_call(Game::EndInVictory, :call) { |call|
+      Stub.(Game::EndInVictory, method: :call) { |call|
         @game_end_in_victory_call = call
+        call.dispatch
       }
     end
 

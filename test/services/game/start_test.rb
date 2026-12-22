@@ -10,7 +10,7 @@ class Game::StartTest < ActiveSupport::TestCase
 
   describe ".call" do
     before do
-      MuchStub.on_call(Board::RandomlyPlaceMines, :call) { |call|
+      Stub.(Board::RandomlyPlaceMines, method: :call) { |call|
         @randomly_place_mines_call = call
       }
     end
@@ -36,7 +36,7 @@ class Game::StartTest < ActiveSupport::TestCase
           ])
 
         _(result).must_be_same_as(game1)
-        _(@randomly_place_mines_call.kargs.fetch(:seed_cell)).must_be_nil
+        _(@randomly_place_mines_call.kwargs.fetch(:seed_cell)).must_be_nil
       end
     end
 

@@ -12,27 +12,28 @@ class Board::DetermineMinesPlacementTest < ActiveSupport::TestCase
 
     given "a Pattern board" do
       before do
-        MuchStub.(board1, :settings) {
+        Stub.(board1, method: :settings) {
           Board::Settings.pattern("Test Pattern 1")
         }
+        Stub.(Board::PlaceMines, method: :call) { @place_mines = true }
       end
 
       it "calls Board::PlaceMines" do
-        MuchStub.(Board::PlaceMines, :call) { @place_mines_called = true }
         subject.call(board: board1, seed_cell: nil)
 
-        _(@place_mines_called).must_equal(true)
+        _(@place_mines).must_equal(true)
       end
     end
 
     given "a non-Pattern board" do
+      before do
+        Stub.(Board::RandomlyPlaceMines, method: :call) { @randomly_place_mines = true }
+      end
+
       it "calls Board::RandomlyPlaceMines" do
-        MuchStub.(Board::RandomlyPlaceMines, :call) {
-          @randomly_place_mines_called = true
-        }
         subject.call(board: board1, seed_cell: nil)
 
-        _(@randomly_place_mines_called).must_equal(true)
+        _(@randomly_place_mines).must_equal(true)
       end
     end
   end

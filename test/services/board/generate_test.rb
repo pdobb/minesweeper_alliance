@@ -9,9 +9,7 @@ class Board::GenerateTest < ActiveSupport::TestCase
     before do
       standing_by1_board.cells.delete_all
 
-      MuchStub.on_call(Cell, :insert_all!) { |call|
-        @insert_all_call = call
-      }
+      Stub.(Cell, method: :insert_all!) { |call| @insert_all_call = call }
     end
 
     let(:board_id) { standing_by1_board.id }
@@ -26,9 +24,7 @@ class Board::GenerateTest < ActiveSupport::TestCase
       travel_to(now) do
         subject.call
 
-        cell_data = @insert_all_call.pargs.first
-
-        _(cell_data).must_equal([
+        _(@insert_all_call.args.first).must_equal([
           {
             board_id:,
             coordinates: Coordinates[0, 0],

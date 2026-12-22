@@ -84,7 +84,7 @@ class Board::SettingsTest < ActiveSupport::TestCase
     given "Patterns exist" do
       given "PercentChange.call returns true" do
         before do
-          MuchStub.(PercentChance, :call) { true }
+          Stub.(PercentChance, method: :call) { true }
         end
 
         it "returns a random Preset Type" do
@@ -98,7 +98,7 @@ class Board::SettingsTest < ActiveSupport::TestCase
 
       given "PercentChange.call returns false" do
         before do
-          MuchStub.(PercentChance, :call) { false }
+          Stub.(PercentChance, method: :call) { false }
         end
 
         it "returns a random Pattern Type" do

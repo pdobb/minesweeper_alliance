@@ -33,7 +33,7 @@ class Game::FactoryTest < ActiveSupport::TestCase
       given "an unexpected failure between Game/Board Save and "\
             "Cells insertion" do
         before do
-          MuchStub.(Board::Generate, :new) {
+          Stub.(Board::Generate, method: :new) {
             raise(ErrorDouble, "Simulated Error for Test Example")
           }
         end

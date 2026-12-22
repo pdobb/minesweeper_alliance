@@ -6,7 +6,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   describe "#show" do
     given "no current game" do
       before do
-        MuchStub.(Game::Current::Find, :call) { nil }
+        Stub.(Game::Current::Find, method: :call) { nil }
       end
 
       it "renders the new-game container" do
@@ -19,7 +19,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     given "a standing-by game" do
       before do
-        MuchStub.(Game::Current::Find, :call) { games(:standing_by1) }
+        Stub.(Game::Current::Find, method: :call) { games(:standing_by1) }
       end
 
       it "renders the current-game container" do
@@ -32,7 +32,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     given "a just-ended game" do
       before do
-        MuchStub.(Game::Current::Find, :call) { games(:win1) }
+        Stub.(Game::Current::Find, method: :call) { games(:win1) }
       end
 
       it "renders the just-ended-game container" do

@@ -83,7 +83,7 @@ class UserTest < ActiveSupport::TestCase
 
     given "no #username" do
       before do
-        MuchStub.(subject, :created_at) {
+        Stub.(subject, method: :created_at) {
           Time.zone.local(2024, 1, 1, 12, 34, 56)
         }
       end
@@ -136,7 +136,7 @@ class UserTest < ActiveSupport::TestCase
 
   describe "#mms_id" do
     before do
-      MuchStub.(subject, :created_at) {
+      Stub.(subject, method: :created_at) {
         Time.zone.local(2024, 1, 1, 12, 34, 56)
       }
     end

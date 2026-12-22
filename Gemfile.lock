@@ -487,7 +487,6 @@ DEPENDENCIES
   meta-tags
   minitest-reporters
   mission_control-jobs
-  much-stub
   object_identifier
   object_inspector
   permessage_deflate
