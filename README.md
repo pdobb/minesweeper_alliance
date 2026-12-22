@@ -62,35 +62,20 @@ DEBUG=1 bin/rails server [...]
 ### Test Suite
 
 ```bash
-# Unit tests
 bin/rails test
-
-# Or
-rake test
-```
-
-Or, run test, rubocop, herb_lint, reek, eslint, prettier, validate_env, and test:system all at once:
-
-```bash
-rake
 ```
 
 ### Local CI
 
-Prevent test failures and/or linting issues before committing/pushing by running the local CI suite.
+Everyday checks use Rails' `bin/ci` (Active Support ContinuousIntegration). It runs setup, validate, style, security, tests, and seeds.
 
 ```sh
-# Run the test suite + all checks:
 bin/ci
 ```
 
-If any tests or any checks fail, the entire command will fail with exit code 1 (failure).
-This allows for chaining onto successful runs.
-
-For example:
+If any step fails, the command exits 1, so you can chain onto a green run:
 
 ```sh
-# Won't run `git push` unless all checks pass.
 bin/ci && git push
 ```
 
@@ -100,11 +85,11 @@ bin/ci && git push
 bin/rubocop
 bin/rubocop --autocorrect-all --disable-uncorrectable
 
-herb lint
+bundle exec herb lint
 
 reek
 
-npx eslint .
+npx eslint app/javascript
 
 npx prettier . --check
 npx prettier . --write # Autocorrect
