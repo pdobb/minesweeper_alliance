@@ -22,7 +22,7 @@ class Board < ApplicationRecord
   belongs_to :game
 
   has_many :cells,
-           -> { by_least_recent },
+           -> { by_grid_position_asc },
            inverse_of: :board,
            dependent: :delete_all
 

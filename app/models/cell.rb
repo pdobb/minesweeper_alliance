@@ -50,6 +50,15 @@ class Cell < ApplicationRecord
   scope :is_mine, -> { where(mine: true) }
   scope :is_not_mine, -> { where(mine: false) }
 
+  # Scanline order for {Grid}: row (y), then column (x). Cast to int so
+  # two-digit coordinates sort numerically, not as JSON text ("10" < "2").
+  scope :by_grid_position_asc, -> {
+    order(
+      Arel.sql("(coordinates->>'y')::int ASC"),
+      Arel.sql("(coordinates->>'x')::int ASC"),
+    )
+  }
+
   attribute :coordinates, CoordinatesType.new
   def x = coordinates.x
   def y = coordinates.y

@@ -135,12 +135,43 @@ class BoardTest < ActiveSupport::TestCase
   end
 
   describe "#cells" do
-    subject { [new_board1, win1_board].sample }
+    subject { standing_by1_board }
 
-    it "sorts the association by least recent" do
-      result = subject.cells.to_sql
+    given "created_at order does not follow grid position" do
+      before do
+        standing_by1_board.cells.sort_by { |cell| [cell.y, cell.x] }.reverse
+          .each_with_index do |cell, index|
+            cell.update_columns(created_at: Time.zone.at(index))
+          end
+        standing_by1_board.cells.reset
+      end
 
-      _(result).must_include(%(ORDER BY "cells"."created_at" ASC))
+      it "returns Cells ordered by y, then x" do
+        # rubocop:disable-next Layout/MultilineArrayLineBreaks
+        _(subject.cells.map(&:coordinates)).must_equal([
+          Coordinates[0, 0], Coordinates[1, 0], Coordinates[2, 0],
+          Coordinates[0, 1], Coordinates[1, 1], Coordinates[2, 1],
+          Coordinates[0, 2], Coordinates[1, 2], Coordinates[2, 2]
+        ])
+      end
+    end
+
+    given "coordinates span two digits" do
+      before do
+        standing_by1_board.cells.delete_all
+        standing_by1_board.cells.create!(coordinates: Coordinates[2, 10])
+        standing_by1_board.cells.create!(coordinates: Coordinates[10, 0])
+        standing_by1_board.cells.create!(coordinates: Coordinates[2, 0])
+        standing_by1_board.cells.reset
+      end
+
+      it "orders y, then x, numerically" do
+        _(subject.cells.map(&:coordinates)).must_equal([
+          Coordinates[2, 0],
+          Coordinates[10, 0],
+          Coordinates[2, 10],
+        ])
+      end
     end
   end
 
