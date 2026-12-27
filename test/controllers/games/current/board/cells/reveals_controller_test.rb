@@ -13,10 +13,6 @@ class Games::Current::Board::Cells::RevealsControllerTest <
       let(:last_safe_cell) { board.cells.is_not_mine.take }
 
       before do
-        # Cell::Find binary-searches ids, so created_at order has to follow id.
-        board.cells.sort_by(&:id).each_with_index do |ordered_cell, index|
-          ordered_cell.update_columns(created_at: Time.zone.at(index))
-        end
         Game::Start.(game:, user: user1, seed_cell: nil)
         board.cells.is_not_mine.where.not(id: last_safe_cell.id)
           .update_all(revealed: true)

@@ -11,10 +11,6 @@ class Games::Current::Board::Cells::DehighlightNeighborsControllerTest <
     let(:neighbor) { cells(:standing_by1_board_cell2) }
 
     before do
-      # Cell::Find binary-searches ids, so created_at order has to follow id.
-      board.cells.sort_by(&:id).each_with_index do |ordered_cell, index|
-        ordered_cell.update_columns(created_at: Time.zone.at(index))
-      end
       Cell::Reveal.(cell)
       Cell::HighlightNeighborhood.(cell)
     end

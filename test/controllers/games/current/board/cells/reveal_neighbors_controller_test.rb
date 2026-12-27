@@ -12,10 +12,6 @@ class Games::Current::Board::Cells::RevealNeighborsControllerTest <
 
     given "the revealed cell is not ready to chord" do
       before do
-        # Cell::Find binary-searches ids, so created_at order has to follow id.
-        board.cells.sort_by(&:id).each_with_index do |ordered_cell, index|
-          ordered_cell.update_columns(created_at: Time.zone.at(index))
-        end
         Cell::Reveal.(cell)
         cell.update_column(:value, 1)
         Cell::HighlightNeighborhood.(cell)
@@ -43,12 +39,6 @@ class Games::Current::Board::Cells::RevealNeighborsControllerTest <
       let(:board) { boards(:loss1_board) }
       let(:cell) { cells(:loss1_board_cell1) }
 
-      before do
-        board.cells.sort_by(&:id).each_with_index do |ordered_cell, index|
-          ordered_cell.update_columns(created_at: Time.zone.at(index))
-        end
-      end
-
       it "refreshes the page" do
         post(
           game_board_cell_reveal_neighbors_path(game, cell),
@@ -66,9 +56,6 @@ class Games::Current::Board::Cells::RevealNeighborsControllerTest <
       let(:cell) { cells(:loss1_board_cell5) }
 
       before do
-        board.cells.sort_by(&:id).each_with_index do |ordered_cell, index|
-          ordered_cell.update_columns(created_at: Time.zone.at(index))
-        end
         Cell::Reveal.(cell)
         cell.update_column(:value, 1)
       end

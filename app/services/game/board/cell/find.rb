@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 # Game::Board::Cell::Find finds the {Cell} with the given `cell_id` within the
-# given {Board}. If not found, raises ActiveRecord::RecordNotFound.
+# {Board} for the given `game`. If not found, raises
+# ActiveRecord::RecordNotFound.
 class Game::Board::Cell::Find
   def self.call(...) = new(...).call
 
@@ -21,9 +22,8 @@ class Game::Board::Cell::Find
               :board,
               :cell_id
 
-  # NOTE: `bsearch` is O(log n), while `detect` is only O(n).
   def find_cell
-    cells.bsearch { |cell| cell.id >= cell_id }
+    cells.find { |cell| cell.id == cell_id }
   end
 
   def cells = cells_arel.to_a
@@ -35,13 +35,8 @@ class Game::Board::Cell::Find
   end
 
   # :reek:ControlParameter
-
-  # Since we're using bsearch, we must validate the result matches our
-  # expectation. Because, e.g., For a `cell_id` < the lowest {Cell#id} in the
-  # collection, bsearch returns the first Cell instead of `nil` (as we might
-  # expect).
   def validate(cell)
-    return if cell&.id == cell_id
+    return if cell
 
     raise(
       ActiveRecord::RecordNotFound,
